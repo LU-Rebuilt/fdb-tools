@@ -39,6 +39,7 @@ MainWindow::MainWindow(QWidget* parent)
     tableView_->horizontalHeader()->setSectionResizeMode(QHeaderView::Interactive);
     tableView_->horizontalHeader()->setStretchLastSection(true);
     tableView_->setSelectionBehavior(QAbstractItemView::SelectRows);
+    tableView_->setEditTriggers(QAbstractItemView::NoEditTriggers);  // a viewer: edits were never saved
     layout->addWidget(tableView_);
 
     setCentralWidget(central);
@@ -127,7 +128,7 @@ bool MainWindow::openFile(const QString& path) {
         try {
             lu::assets::fdb_to_sqlite_direct(
                 std::span<const uint8_t>(data.data(), data.size()),
-                tempDbPath_.toStdString());
+                tempDbPath_.toStdString(), /*utf8_text=*/true);
         } catch (const std::exception& e) {
             QMessageBox::warning(this, "Error",
                 QString("Failed to convert FDB:\n%1").arg(e.what()));
