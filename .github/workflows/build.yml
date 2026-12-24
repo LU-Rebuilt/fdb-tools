@@ -203,13 +203,15 @@ jobs:
           mkdir -p dist
           APP=dist/FDBTools.app
           mkdir -p "$APP/Contents/MacOS"
-          cp build/fdb_converter build/fdb_viewer "$APP/Contents/MacOS/"
+          # The command line programs beside the app, which starts the one with a window
+          cp build/fdb_converter dist/
+          cp build/fdb_viewer "$APP/Contents/MacOS/"
           cat > "$APP/Contents/Info.plist" << 'PLIST'
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
           <plist version="1.0">
           <dict>
-            <key>CFBundleExecutable</key><string>fdb_converter</string>
+            <key>CFBundleExecutable</key><string>fdb_viewer</string>
             <key>CFBundleName</key><string>FDBTools</string>
             <key>CFBundleIdentifier</key><string>com.lu-rebuilt.fdbtools</string>
             <key>CFBundleVersion</key><string>1.0</string>
@@ -226,9 +228,9 @@ jobs:
           # One archive for both architectures, under both of the names people download.
           out="$ARTIFACT-macos-arm64.$FORMAT"
           if [ "$FORMAT" = zip ]; then
-            (cd dist && zip -qry "../$out" FDBTools.app)
+            (cd dist && zip -qry "../$out" fdb_converter FDBTools.app)
           else
-            tar -czf "$out" -C dist FDBTools.app
+            tar -czf "$out" -C dist fdb_converter FDBTools.app
           fi
           cp "$out" "$ARTIFACT-macos-x86_64.$FORMAT"
 
