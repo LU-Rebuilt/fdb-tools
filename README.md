@@ -20,6 +20,8 @@ Produces a SQLite database with all tables, columns, and rows from the FDB. The 
 
 ### fdb_viewer
 
+![The Objects table in the FDB viewer](docs/images/fdb-viewer.png)
+
 Qt6 GUI for browsing FDB and SQLite databases. Requires Qt6.
 
 ```
